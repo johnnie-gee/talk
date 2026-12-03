@@ -3,13 +3,13 @@ VERSION:2.0
 PRODID:-//UF SYBORGS//Candidacy Seminar//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:golan-candidacy-2026@ufl.edu
+UID:j.golan@ufl.edu
 DTSTAMP:20261202T120000Z
-DTSTART;TZID=America/New_York:REPLACE_YYYYMMDDTREPLACE_HHMMSS
-DTEND;TZID=America/New_York:REPLACE_YYYYMMDDTREPLACE_HHMMSS_END
-SUMMARY:Candidacy seminar - Jonathan Golan - Biohybrid Manufacturing
-LOCATION:REPLACE_ROOM
-DESCRIPTION:Biohybrid Manufacturing of 3D-Printed Plastics and Nitrogenous Propellants. Zoom: REPLACE_ZOOM_URL
+DTSTART;TZID=America/New_York:20261209100000
+DTEND;TZID=America/New_York:20261209110000
+SUMMARY:Candidacy seminar - Jon Golan
+LOCATION: Wertheim Engineering Room 498
+DESCRIPTION:Biohybrid Manufacturing of 3D-Printed Plastics and Nitrogenous Propellants. Zoom: https://ufl.zoom.us/j/98267062856?pwd=czhIW9k5jiTQody6vwR7HzfnGX8UkJ.1
 URL:REPLACE_PAGE_URL
 END:VEVENT
 END:VCALENDAR
