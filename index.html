@@ -25,7 +25,10 @@
   .kicker{font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
           color:var(--accent2);margin:0 0 14px}
   h1{font-size:34px;line-height:1.22;margin:0 0 10px;font-weight:600}
-  .byline{font-size:19px;color:var(--muted);margin:0 0 28px}
+  /* byline sits BELOW the header flex row, so it gets the full column width and
+     the affiliation lines do not wrap a single word onto a line of its own */
+  .byline{font-size:18px;line-height:1.5;color:var(--muted);margin:14px 0 28px;
+          text-wrap:pretty}
   .when{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);
         padding:18px 0;margin:0 0 28px}
   .when dl{display:grid;grid-template-columns:7.5em 1fr;gap:8px 18px;margin:0}
@@ -53,6 +56,7 @@
   footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--rule);
          font-size:14px;color:var(--muted)}
   a{color:var(--accent)}
+  @media (max-width:640px){ .byline{font-size:16px} }
   @media (max-width:560px){
     h1{font-size:27px} .when dl{grid-template-columns:1fr}
     .head{flex-direction:column-reverse;gap:18px}
@@ -65,20 +69,22 @@
 
   <div class="head">
     <div class="head-text">
-      <p class="kicker">Candidacy proposal seminar</p>
+      <p class="kicker">PhD candidacy proposal seminar</p>
       <h1>Biohybrid Manufacturing of 3D-Printed Plastics and Nitrogenous Propellants</h1>
-      <p class="byline">Jon Golan <br>Genetics and Genomics Graduate Program, College of Medicine<br>
-         SYBORGS Laboratory, Mechanical and Aerospace Engineering <br>University of Florida</p>
     </div>
 
     <!-- HEADSHOT -->
-    <!-- Put a square image named headshot.jpg in this same folder. Any square-ish crop
-         works; 600x600 px or larger looks best on high-resolution screens. The frame
-         stays empty until the file is there. To drop the portrait, delete this figure. -->
+    <!-- headshot.jpg (594x594, ~49 KB) lives in this same folder and must be COMMITTED
+         to the repo alongside index.html, or the live page will 404 on it. If the file
+         is ever missing the frame hides itself rather than showing a broken icon. -->
     <figure class="portrait">
-      <img src="headshot.png" alt="Jon Golan">
+      <img src="headshot.jpg" alt="Jon Golan" width="594" height="594"
+           onerror="this.closest('.portrait').style.display='none'">
     </figure>
   </div>
+
+  <p class="byline">Jon Golan<br>Genetics and Genomics Graduate Program, College of Medicine<br>
+     SYBORGS Laboratory, Mechanical and Aerospace Engineering<br>University of Florida</p>
 
   <div class="when">
     <dl>
@@ -93,8 +99,11 @@
     <a class="btn btn-primary" href="https://ufl.zoom.us/j/98267062856?pwd=czhIW9k5jiTQody6vwR7HzfnGX8UkJ.1">Join on Zoom</a>
     <a class="btn btn-ghost" target="_blank" rel="noopener"
        href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Candidacy%20seminar%20%E2%80%93%20Jon%20Golan&amp;dates=20261209T150000Z/20261209T160000Z&amp;location=Wertheim%20Engineering%20Room%20498%2C%20University%20of%20Florida&amp;details=Biohybrid%20Manufacturing%20of%203D-Printed%20Plastics%20and%20Nitrogenous%20Propellants%0A%0AZoom%3A%20https%3A%2F%2Fufl.zoom.us%2Fj%2F98267062856%3Fpwd%3DczhIW9k5jiTQody6vwR7HzfnGX8UkJ.1">Add to Google Calendar</a>
+    <a class="btn btn-ghost" target="_blank" rel="noopener"
+       href="https://outlook.office.com/calendar/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;startdt=2026-12-09T15:00:00Z&amp;enddt=2026-12-09T16:00:00Z&amp;subject=Candidacy%20seminar%20%E2%80%93%20Jon%20Golan&amp;location=Wertheim%20Engineering%20Room%20498%2C%20University%20of%20Florida&amp;body=Biohybrid%20Manufacturing%20of%203D-Printed%20Plastics%20and%20Nitrogenous%20Propellants%0A%0AZoom%3A%20https%3A%2F%2Fufl.zoom.us%2Fj%2F98267062856%3Fpwd%3DczhIW9k5jiTQody6vwR7HzfnGX8UkJ.1">Add to Outlook</a>
   </div>
-  <p class="alt">Outlook or Apple Calendar: <a href="talk.ics">download the .ics file</a>.</p>
+  <p class="alt">Apple Calendar, Outlook desktop, and everything else:
+     <a href="talk.ics" download>download the .ics file</a>.</p>
 
   <h2>Four aims</h2>
   <ol class="aims">
@@ -105,8 +114,6 @@
   </ol>
 
   <h2>Contact</h2>
-  <!-- LINKEDIN: replace REPLACE_LINKEDIN_URL below with your profile URL,
-       for example https://www.linkedin.com/in/your-handle/ -->
   <div class="contact">
     <a href="mailto:j.golan@ufl.edu">
       <svg viewBox="0 0 24 24" fill="none" stroke="#0021A5" stroke-width="1.8"
